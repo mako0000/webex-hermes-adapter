@@ -1,0 +1,57 @@
+name: webex
+label: Webex
+kind: platform
+version: 0.1.0
+description: >
+  Cisco Webex gateway adapter for Hermes Agent. Talks to the Webex REST API as a
+  bot account. Receives messages via webhooks (WEBEX_WEBHOOK_URL set; the webhook
+  is registered automatically and verified with an HMAC secret) or, when no public
+  URL is available, by polling the bot's rooms. Supports direct and group rooms
+  (@mention-gated), threaded replies, edits, and file attachments in both directions.
+author: Maxim Kochukov
+requires_env:
+  - name: WEBEX_BOT_TOKEN
+    description: "Webex bot access token (create a bot at developer.webex.com/my-apps/new/bot)"
+    prompt: "Webex bot token"
+    password: true
+optional_env:
+  - name: WEBEX_ALLOWED_USERS
+    description: "Comma-separated Webex user e-mail addresses allowed to talk to the bot"
+    prompt: "Allowed users (e-mails, comma-separated)"
+    password: false
+  - name: WEBEX_ALLOW_ALL_USERS
+    description: "Allow any Webex user to trigger the bot (dev only)"
+    prompt: "Allow all users? (true/false)"
+    password: false
+  - name: WEBEX_HOME_CHANNEL
+    description: "Default room ID (or user e-mail) for cron / notification delivery"
+    prompt: "Home room ID or e-mail"
+    password: false
+  - name: WEBEX_WEBHOOK_URL
+    description: "Public HTTPS URL that reaches this gateway's webhook listener. Unset = polling mode."
+    prompt: "Public webhook URL (blank for polling)"
+    password: false
+  - name: WEBEX_WEBHOOK_SECRET
+    description: "Shared secret for X-Spark-Signature verification. Generated per-process if unset (webhook is re-registered on each start)."
+    prompt: "Webhook secret"
+    password: true
+  - name: WEBEX_WEBHOOK_PORT
+    description: "Local port for the webhook listener (default 8646)"
+    prompt: "Webhook listener port"
+    password: false
+  - name: WEBEX_POLL_INTERVAL
+    description: "Polling interval in seconds when no webhook URL is set (default 4)"
+    prompt: "Poll interval (seconds)"
+    password: false
+  - name: WEBEX_WEBHOOK_HOST
+    description: "Bind address for the webhook listener (default 127.0.0.1; put a reverse proxy/tunnel in front)"
+    prompt: "Webhook listener host"
+    password: false
+  - name: WEBEX_REPLY_MODE
+    description: "'thread' starts a thread for each top-level group message; default 'off' (flat)"
+    prompt: "Reply mode (thread|off)"
+    password: false
+  - name: WEBEX_API_URL
+    description: "API base URL override (default https://webexapis.com/v1)"
+    prompt: "Webex API base URL"
+    password: false
